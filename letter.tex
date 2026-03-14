@@ -1,0 +1,62 @@
+\documentclass[version=last, 
+fontsize=11pt, 
+foldmarks=false, % dont need fold marks
+fromalign=right,  % center or right
+fromrule=aftername, % Line after Name
+fromphone, % Add Phone to From
+fromemail, % Add E-Mail to From
+backaddress=off, % From again above to
+parskip=half,
+]{scrlttr2}
+
+\AddToHook{cmd/closing/after}{\vskip \baselineskip}
+
+% This sets the font to Roboto Slab, only compilable with lualatex
+\usepackage{fontspec}
+\setmainfont{Roboto Slab}  
+
+% Use the same color as in the CV
+\usepackage{xcolor}
+\definecolor{rulecolor}{HTML}{F3890B}
+\definecolor{namecolor}{HTML}{001F5A}
+\addtokomafont{fromrule}{\color{rulecolor}}
+
+% Adjust thickness of 'fromrule'
+\makeatletter
+\@setplength{fromrulethickness}{2pt}
+\makeatother
+
+\newcommand{\name}{MY NAME}
+\newcommand{\address}{STRAßE\\PLZUNDORT}
+\newcommand{\phone}{PHONE}
+\newcommand{\mail}{MAIL}
+
+\usepackage{svg}
+\newcommand{\sign}{\noindent\includesvg[scale=0.12]{signature.svg}}
+
+\edef\myarg{\jobname}
+\input{companies/\jobname}
+
+\begin{document}
+
+\setkomavar{fromname}{\LARGE\rmfamily\bfseries\color{namecolor}\MakeUppercase{\name}}
+\setkomavar{fromaddress}{\fontspec{Roboto Slab}\address}
+\setkomavar{fromphone}{\phone}
+\setkomavar{fromemail}{\mail}
+\setkomavar{subject}{\heading}
+\setkomavar{signature}{\noindent\sign}
+
+\begin{letter}{\companyaddress}
+
+	% Options after DIN5008 (A is an experimental version, where there is more space for text)
+	\LoadLetterOption{DIN5008A}
+
+	\opening{\start}
+
+	\body
+
+  \finish\\[2.5mm]
+	\sign
+
+\end{letter}
+\end{document}
